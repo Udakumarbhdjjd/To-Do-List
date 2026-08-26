@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="body">
+    <div class="main">
+        <h1>To Do List</h1>
+        <div id="list"></div>
+        <input id="input" type="text">
+        <div id="show">0</div>
+        <div class="btnBox">
+            <button class="btn" onclick="myfun()">add</button>
+            <button id="btn" onclick="reset()">reset</button>
+        </div>
+
+
+    </div>
+    <script>
+        let listArr = [];
+        let counter = 0;
+        const list = document.getElementById("list");
+        const input = document.getElementById("input")
+        const btn = document.getElementById("btn")
+        const show = document.getElementById("show")
+        const main = document.querySelector(".main")
+        const body = document.querySelector('.body')
+
+        function myfun() {
+            if (input.value != "") {
+                createUI()
+            }
+
+
+        }
+        function createUI() {
+            const divBox = document.createElement("div")
+
+
+            list.appendChild(divBox)
+            const divInput = document.createElement("input")
+            divInput.type = "checkbox"
+            divInput.addEventListener("click", function () {
+                divP.classList.toggle("greenny");
+                console.log(divP.style.color)
+            })
+            divBox.appendChild(divInput)
+            const divP = document.createElement("p")
+            divBox.appendChild(divP);
+            const divDelete = document.createElement("button")
+
+            divDelete.innerHTML = "X"
+
+            divBox.appendChild(divDelete)
+            divDelete.classList.add("divDelete")
+            divP.innerHTML = input.value
+            divBox.classList.add("divBox")
+
+            input.value = "";
+            counter++;
+
+
+            divDelete.addEventListener("click", function () {
+                divBox.remove()
+                counter = counter - 1
+                show.innerHTML = counter
+
+            })
+            show.innerHTML = counter
+
+        }
+        function reset() {
+            list.innerHTML = "";
+               input.value="";
+
+            if (counter === 0) {
+                return;
+            } else {
+                counter = 0;
+                show.innerHTML = counter;
+
+            }
+        }
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                myfun();
+            }
+            if (event.key === "Escape") {
+                reset();
+            }
+            if (event.shiftKey && event.key === "B") {
+
+
+                if (body.classList.contains("bg1")) {
+                    body.classList.add("bg2")
+                    body.classList.remove("bg1")
+                } else if (body.classList.contains("bg2")) {
+                    body.classList.add("bg3")
+                    body.classList.remove("bg2")
+                } else if (body.classList.contains("bg3")) {
+                    body.classList.add("bg4")
+                    body.classList.remove("bg3")
+                } else {
+                    body.classList.add("bg1")
+                    body.classList.remove("bg4")
+                }
+
+            }
+        });
+    </script>
+</body>
+
+</html>
